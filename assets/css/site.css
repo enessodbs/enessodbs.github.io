@@ -13,3 +13,53 @@ html[data-theme="light"]{color-scheme:light;--color-bg:#e4e7f5;--color-surface:#
 @keyframes eoPing{0%{transform:scale(.4);opacity:.8}100%{transform:scale(2.6);opacity:0}}
 @keyframes eoBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Career highlights — balanced four-column feature band with responsive spacing. */
+.career-highlights {
+  background: radial-gradient(900px 420px at 85% -40%, color-mix(in srgb, var(--color-section-glow) 70%, transparent), transparent 64%), var(--color-section);
+  padding: clamp(40px, 5vw, 66px) 0;
+}
+.career-highlights-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 30px);
+}
+.career-highlight { min-width: 0; }
+.career-highlight-value {
+  font-size: clamp(33px, 3.6vw, 52px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.career-highlight-label {
+  margin-top: 12px;
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .055em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.career-highlight-detail {
+  margin-top: 5px;
+  color: color-mix(in srgb, var(--color-text) 66%, transparent);
+  font-size: 12.5px;
+  line-height: 1.6;
+  max-width: 25ch;
+}
+@media (max-width: 860px) {
+  .career-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 32px;
+  }
+}
+@media (max-width: 420px) {
+  .career-highlights-grid { column-gap: 16px; row-gap: 28px; }
+  .career-highlight-value { font-size: clamp(30px, 8vw, 37px); }
+  .career-highlight-label, .career-highlight-detail { font-size: 11.5px; }
+}

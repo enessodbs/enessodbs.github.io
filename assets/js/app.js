@@ -2,21 +2,28 @@
 // dc-runtime bu fonksiyonu index.html'deki data-dc-script içinden çağırır;
 // DCLogic ve React runtime tarafından sağlanır.
 window.defineSiteComponent = function (DCLogic, React) {
-  const SKILLS = [
-    ['Operating Systems','Windows Server · Linux (Ubuntu)'],
-    ['Networking & Security','Fortigate Firewall · Network Security · Network Administration'],
-    ['System Admin','Active Directory · IIS · VMware ESXi · Windows Server/Exchange · Storage (SystemManager) · High Availability (HA)'],
-    ['Databases','Microsoft SQL Server · T-SQL · SQL Optimization · Connectivity Troubleshooting'],
-    ['Monitoring & Ops','Elasticsearch · Kibana · Grafana · Jira · Log Analysis · Incident & Root Cause Resolution'],
-    ['Development','Flutter & Dart · JavaScript (ES6+) · C# / .NET · HTML5/CSS3/SCSS · Firebase'],
-    ['Business Systems','Microsoft 365 · ERP (Nebim V3) · POS · KVKK & Law No. 5651 Compliance'],
-    ['Tools','Git · GitHub · Bash · SSH'],
-    ['Broadcast & Media Systems','L2/L3 Technical Support · Media Asset Management (MAM) · SmartPlay · MediaDeck 7000 · Provys · VSX · BXF']
-  ].map(([k,v]) => ({k,v}));
+  // Skill groups reflect the current ATS CV. Kept bilingual to match the site.
+  const SKILLS = {
+    tr: [
+      ['Sistem ve Altyapı', 'Windows Server · Active Directory (AD DS) · GPO · Microsoft 365 · Exchange Server · IIS · VMware ESXi · HA · Linux · SSH · Storage'],
+      ['Ağ ve Güvenlik', 'FortiGate yönetimi ve sıfırdan kurulum · Firewall Policies · NAT · Web Filtering · Application Control · SSL VPN · SD-WAN · WAN/LAN · VLAN · Routing & Switching · Fortinet L2/L3 · Aruba · HP · DNS · DHCP · TCP/IP · Wi-Fi'],
+      ['Veritabanı ve Monitoring', 'Microsoft SQL Server · T-SQL · Elasticsearch · Kibana · Grafana · Log analizi · Sistem izleme · Root Cause Analysis'],
+      ['IT Operasyon ve Destek', 'L1/L2/L3 destek · Jira · Olay yönetimi · Kullanıcı ve erişim yönetimi · MAM / yayın otomasyonu · Nebim V3 · POS · Teknik dokümantasyon'],
+      ['Script ve Araçlar', 'PowerShell · Bash · Docker · RabbitMQ troubleshooting · Git · GitHub · Kişisel projelerde Python ve React/Vite']
+    ],
+    en: [
+      ['Systems & Infrastructure', 'Windows Server · Active Directory (AD DS) · GPO · Microsoft 365 · Exchange Server · IIS · VMware ESXi · HA · Linux · SSH · Storage'],
+      ['Network & Security', 'End-to-end FortiGate administration · Firewall Policies · NAT · Web Filtering · Application Control · SSL VPN · SD-WAN · WAN/LAN · VLAN · Routing & Switching · Fortinet L2/L3 · Aruba · HP · DNS · DHCP · TCP/IP · Wi-Fi'],
+      ['Database & Monitoring', 'Microsoft SQL Server · T-SQL · Elasticsearch · Kibana · Grafana · Log analysis · System monitoring · Root Cause Analysis'],
+      ['IT Operations & Support', 'L1/L2/L3 support · Jira · Incident management · User and access management · MAM / broadcast automation · Nebim V3 · POS · Technical documentation'],
+      ['Scripting & Tools', 'PowerShell · Bash · Docker · RabbitMQ troubleshooting · Git · GitHub · Python and React/Vite in personal projects']
+    ]
+  };
   const CERTS = [
+    {n:'Fortinet NSE 3 Certified in Cybersecurity', y:'2026', href:'https://www.credly.com/badges/fd6d79d6-9c8e-48a6-8712-63bac3d6d66c/linked_in_profile'},
     {n:'Fortinet NSE 2 Certified in Cybersecurity', y:'2026', href:'https://www.credly.com/badges/ceb12bb0-1431-46c0-9d5b-e60888f691b5/linked_in_profile'},
-    {n:'Linux Fundamentals — LearnQuest', y:'2026', href:'https://www.coursera.org/account/accomplishments/verify/KTQRAZNH8LLG'},
     {n:'Fortinet NSE 1 Certified in Cybersecurity', y:'2025', href:'https://www.credly.com/badges/1038c4ca-c369-409a-83c8-d97c6886e190/linked_in_profile'},
+    {n:'Linux Fundamentals — LearnQuest', y:'2026', href:'https://www.coursera.org/account/accomplishments/verify/KTQRAZNH8LLG'},
     {n:'Cisco Computer Hardware Basics', y:'2025', href:'https://www.credly.com/badges/58101f32-c406-4409-9791-a3e8cdd32b46/public_url'},
     {n:'Practical IT Specialization Training', y:'2025', href:'https://www.udemy.com/certificate/UC-f4855115-abc9-4cb2-aee3-00b84e041e80/'}
   ];
@@ -33,48 +40,47 @@ window.defineSiteComponent = function (DCLogic, React) {
   const KIND = { tr: { scales: 'ERP · Web', bag: 'E-ticaret · Mobil', fit: 'Fitness · Sosyal' }, en: { scales: 'ERP · Web', bag: 'E-commerce · Mobile', fit: 'Fitness · Social' } };
   const T = {
     tr: {
-      nav:{about:'Hakkımda',exp:'Deneyim',skills:'Yetkinlikler',projects:'Projeler',contact:'İletişim'},
+      nav:{about:'Hakkımda',exp:'Deneyim',skills:'Yetkinlikler',certs:'Eğitim ve Sertifikalar',projects:'Kişisel Projeler',contact:'İletişim'},
       badge:'Yeni fırsatlara açık',
-      tagline:'Sinyali hiç kaybetmem.',
-      lede:"IT Specialist & Application/Database Support Specialist — İstanbul. ISOFT'ta, ulusal yayıncılık altyapısı için Elasticsearch kümelerini ve yüksek erişilebilirlik (HA) sunucularını izliyor, 7/24 operasyonel sürekliliği sağlıyorum. Sistem yönetimi ve altyapı operasyonlarında büyüyeceğim yeni bir ekip arıyorum.",
+      tagline:'IT Specialist · Systems & Software Support · Network & Security',
+      lede:"Sistem, ağ ve kurumsal yazılım desteğinde yaklaşık iki yıllık uygulamalı deneyim. ISOFT'ta kritik yayın sistemlerine L2/L3 destek veriyor; daha önce FortiGate, Fortinet L2/L3 switch ve Microsoft altyapılarını çok lokasyonlu bir yapıda yönettim.",
       cta:{email:'E-posta gönder',cv:'Özgeçmiş (PDF)'},
       termHint:'dene: help · uptime · ping · cv · theme · lang',
-      help:'kullanılabilir komutlar: help, about, experience, skills, projects, contact, whoami, status, uptime, ping, cv, theme, lang, clear',
+      help:'kullanılabilir komutlar: help, about, experience, skills, certifications, projects, contact, whoami, status, uptime, ping, cv, theme, lang, clear',
       themeLabel:'Tema değiştir', verify:'doğrula',
       form:{name:'Ad Soyad',email:'E-posta',msg:'Mesaj',send:'Mesaj gönder',sending:'Gönderiliyor…',ok:'Teşekkürler, mesajın ulaştı.',err:'Gönderilemedi. E-posta ile ulaşabilirsin.',mail:'E-posta uygulaman açıldı.'},
       cvOpen:'resume.pdf açılıyor…', upSince:'2024-06 tarihinden beri',
       sudo:'permission denied: bu terminalde root yok, ama LinkedIn üzerinden mesaj atabilirsin.',
       redirect:'yönlendiriliyor: ', notFound:' — "help" yazarak komutları görebilirsin.',
-      stats:[{n:'7/24',l:'Ulusal yayın altyapısı izleme'},{n:'25 + 2',l:'Mağaza ve merkez binada network'},{n:'~700',l:'Bir yılda çözülen destek talebi'},{n:'L2/L3',l:'MAM ve yayın otomasyonu desteği'}],
-      status:{title:'Durum',online:'çevrimiçi',state:'Durum',loc:'Konum',locV:'Çekmeköy, İstanbul · uzaktan/hibrit',time:'Yerel saat',role:'Şu anki rol',uptime:'Kariyer uptime',range:'Haz 2024 — bugün',intern:'Staj',edu:'Eğitim'},
-      sec:{about:'Hakkımda',exp:'Deneyim',skills:'Yetkinlikler',projects:'Projeler',refs:'Referanslar',edu:'Eğitim & Sertifikalar',contact:'İletişim'},
+      stats:[{n:'28',l:'Destek verilen lokasyon',d:'25 mağaza · 2 genel merkez · 1 depo'},{n:'FortiGate',l:'Firewall yönetimi',d:'Sıfırdan kurulum · Politikalar · VPN'},{n:'L2/L3',l:'Ağ altyapısı',d:'Routing · Switching · VLAN'},{n:'Sistem',l:'Sistem ve altyapı yönetimi',d:'Windows Server · Active Directory · VMware ESXi'}],
+      status:{title:'Durum',online:'çevrimiçi',state:'Durum',loc:'Konum',locV:'Çekmeköy, İstanbul',time:'Yerel saat',role:'Şu anki rol',uptime:'Kariyer uptime',range:'Haz 2024 — bugün',intern:'Staj',edu:'Eğitim'},
+      sec:{about:'Hakkımda',exp:'Deneyim',skills:'Yetkinlikler',certs:'Eğitim ve Sertifikalar',projects:'Kişisel Projeler',edu:'Eğitim & Sertifikalar',contact:'İletişim'},
       now:'Şu an',
       about:[
-        "ISOFT'ta, kurumsal Media Asset Management (MAM) ve yayın otomasyon sistemleri için L2/L3 teknik destek veriyorum: Elasticsearch kümelerini ve yüksek erişilebilirlik gerektiren sunucuları izlemekten, Kibana ile log analizine, Active Directory/IIS yönetiminden SmartPlay, MediaDeck 7000, Provys, VSX ve BXF gibi yayın platformlarına entegrasyon desteğine uzanan bir sorumluluk alanında çalışıyorum.",
-        "Manuka'da IT Specialist olarak Active Directory domain altyapısını sıfırdan kurdum; 25 mağaza, 1 depo ve 2 merkez binada Fortigate ile network ve güvenlik altyapısını yönettim. MSSQL/T-SQL sorun giderme ve VMware ESXi sanallaştırma deneyimim var. Fortinet NSE1 sertifikalıyım ve Istanbul Gedik Üniversitesi'nde Bilgisayar Programcılığı okudum.",
-        "Hedefim; sistem yönetimi, network veya altyapı operasyonları tarafında, güvenilirliğin öncelik olduğu bir ekipte büyümek."
+        "İstanbul Gedik Üniversitesi Bilgisayar Programcılığı mezunuyum. Yaklaşık iki yıllık deneyimimde IT operasyonları, sistem ve ağ yönetimi, bilgi güvenliği ve kurumsal yazılım desteği alanlarında görev aldım.",
+        "ISOFT'ta Systems & Software Support Specialist olarak kritik MAM ve yayın otomasyon sistemlerine L2/L3 teknik destek sağlıyorum. Windows Server, IIS, SQL Server, Elasticsearch ve yüksek erişilebilirlik altyapılarında sorun analizi; Kibana, Grafana ve Jira ile monitoring ve olay yönetimi üzerine çalışıyorum.",
+        "Manuka'da 25 mağaza, iki merkez bina ve bir depo için IT desteği verdim. Active Directory altyapısını sıfırdan kurdum; FortiGate güvenlik duvarlarını, firewall policy, Web Filtering ve Application Control profillerini yönettim. Fortinet L2/L3 switch, Aruba, HP, VPN/VLAN, VMware ESXi ve Microsoft 365 ortamlarında çalıştım. Fortinet NSE 1, 2 ve 3 sertifikalarına sahibim.",
+        "Kariyerimi sistem, network ve kurumsal altyapı operasyonlarında geliştirirken iş sürekliliği, güvenlik ve kök neden analizi odağımı korumak istiyorum."
       ],
       jobs:[
-        {current:true,date:'Ocak 2026 — Devam ediyor',role:'Software Support Specialist',org:'ISOFT · İstanbul',bullets:[
-          'Kurumsal Media Asset Management (MAM) ve yayın otomasyon sistemleri için production ve test ortamlarında L2/L3 teknik destek veriyorum',
-          'Ulusal yayıncılık kanalları için Elasticsearch kümelerini ve HA sunucu yapılandırmalarını izleyerek 7/24 operasyonel sürekliliği sağlıyorum',
-          'Log analizi ve kök neden araştırmasıyla uygulama/entegrasyon/altyapı sorunlarını çözüyorum; Kibana ile indexleme ve performans analizi yapıyorum',
-          'Microsoft SQL Server performansını analiz edip optimize ediyor, veritabanı bağlantı sorunlarını SQL optimizasyonu ve kök neden analiziyle çözüyorum',
-          "Active Directory, IIS ve Windows Server bileşenlerini yönetiyor, storage altyapısını SystemManager ile, günlük Linux operasyonlarını SSH ve Bash script'leriyle yürütüyorum",
-          "Grafana dashboard'ları kuruyor ve izliyorum; gelen case'leri Jira üzerinden takip ediyorum",
-          'SmartPlay, MediaDeck 7000, Provys, VSX ve BXF yayın platformları için entegrasyon desteği sağlıyorum'],
-          tags:['MAM','Elasticsearch','Kibana','Grafana','MSSQL','Jira','IIS','Broadcast Automation']},
+        {current:true,date:'Ocak 2026 — Devam ediyor',role:'Systems & Software Support Specialist',org:'ISOFT · İstanbul',bullets:[
+          'Kurumsal MAM ve yayın otomasyon sistemlerine production ve test ortamlarında L2/L3 teknik destek sağlıyorum.',
+          'Elasticsearch cluster, Windows HA altyapısı ve sistem sağlığını izliyor; Kibana ve Grafana ile olayları ve logları analiz ediyorum.',
+          'Microsoft SQL Server bağlantı ve performans sorunlarını T-SQL, log inceleme ve kök neden analiziyle araştırıyorum.',
+          'Windows Server, IIS, Active Directory, Linux ve storage operasyonlarını destekliyor; Docker/RabbitMQ servis bağlantısı sorunlarını inceliyorum.',
+          'Jira üzerinden olayları takip ediyor, bulguları dokümante ediyor ve karmaşık arızalarda teknik ekiplerle koordineli çalışıyorum.'
+        ],tags:['L2/L3 Support','Windows Server','SQL Server','Elasticsearch','Kibana','Grafana','Jira','Docker']},
         {current:false,date:'Şubat 2025 — Aralık 2025',role:'IT Specialist',org:'Manuka · İstanbul',bullets:[
-          'Active Directory domain altyapısını sıfırdan kurup merkezi kimlik doğrulamayı devreye aldım',
-          'Nebim, Active Directory, Microsoft 365 ve Exchange Server arasında kullanıcı entegrasyonunu yöneterek işe giriş süreçlerini sadeleştirdim',
-          '2 merkez bina, 1 depo ve 25 mağazada Fortigate güvenlik duvarı ve network altyapısını yönettim; KVKK ve 5651 sayılı kanuna uyumu sağladım',
-          'Mağaza katlarına access point planlayıp kurarak kablosuz kapsamayı genişlettim',
-          'Bir yılda yaklaşık 700 destek talebini (aylık ~58) çözerek Windows 10/11 ve Microsoft 365 kullanıcılarına kesintisiz destek sağladım',
-          'VMware ESXi üzerinde sunucu kurulum, izleme ve bakım süreçlerini yürüttüm'],
-          tags:['Active Directory','Fortigate','VMware ESXi','Nebim V3','Microsoft 365']},
-        {current:false,date:'Haziran 2024 — Temmuz 2024',role:'IT Support Intern',org:'Istanbul Gedik Üniversitesi',bullets:[
-          'Windows 10 ve Microsoft 365 kurulum/sorun giderme desteği sağladım',
-          'PaperCut ile çevre birimi yönetimi, sunucu odası ve toplantı AV desteği verdim'],tags:[]}
+          '25 mağaza, iki genel merkez ve bir deponun sistem, network ve son kullanıcı destek operasyonlarında görev aldım.',
+          'Active Directory domain altyapısını sıfırdan kurdum; Windows Server, Microsoft 365, Exchange Server ve Nebim V3 kullanıcı entegrasyonlarını yönettim.',
+          'FortiGate firewall sistemlerini sıfırdan kurup WAN/LAN, routing, VPN, firewall policies, Web Filtering, Application Control ve security profiles yapılandırmalarını yönettim.',
+          'Fortinet Layer 2/Layer 3 switch konfigürasyonları, Aruba ve HP cihazları; VLAN, TCP/IP, DNS/DHCP ve Wi-Fi sorun giderme süreçlerinde çalıştım.',
+          'VMware ESXi, access point kurulumları ve KVKK/5651 kapsamındaki loglama ve güvenlik operasyonlarında görev aldım.',
+          'Bir yılda yaklaşık 700 destek talebini Windows, Microsoft 365, yazıcı, donanım, yazılım ve ağ erişimi konularında çözüme ulaştırdım.'
+        ],tags:['FortiGate','Firewall Policies','Web Filtering','L2/L3 Switching','Aruba / HP','AD DS','Microsoft 365','VMware ESXi']},
+        {current:false,date:'Haziran 2024 — Temmuz 2024',role:'IT Support Intern',org:'İstanbul Gedik Üniversitesi',bullets:[
+          'Windows iş istasyonları, Microsoft 365, PaperCut ve çevre birimlerinde teknik destek verdim; sunucu odası ve AV ekipman operasyonlarına yardımcı oldum.'
+        ],tags:['Windows','Microsoft 365','IT Support']}
       ],
       proj:[
         'Muhasebe, personel ve CRM süreçlerini tek panelde toplayan yönetim sistemi. Rol bazlı JWT kimlik doğrulama, fatura ve stok takibi, çoklu döviz ve satış pipeline’ı içerir.',
@@ -82,59 +88,53 @@ window.defineSiteComponent = function (DCLogic, React) {
         'Antrenman ve beslenme takibi, barkod tarama, Health Connect entegrasyonu ile takip/beğeni/mesajlaşma özellikli bir topluluk akışı içeren full-stack fitness ve sosyal medya uygulaması.'
       ],
       demo:'demo', code:'kod', dropImg:'Proje görseli', featured:'Öne çıkan proje', close:'Kapat', shotsLink:'ekran görüntüleri',
-      refs:[
-        {name:'Emin Yılmaz',title:'Software Developer Specialist'},
-        {name:'Hakkı Yunus Özbey',title:'Financial Advisor · Manuka'}
-      ],
-      refNote:'İletişim bilgileri talep üzerine paylaşılır.',
-      edu:[{deg:'Bilgisayar Programcılığı',meta:'Istanbul Gedik Üniversitesi · 2022 – 2024'},{deg:'Elektrik-Elektronik',meta:'Sabiha Gökçen Mesleki ve Teknik Anadolu Lisesi · 2015 – 2019'},{deg:'İngilizce',meta:'B1'}],
+      edu:[{deg:'Ön lisans · Bilgisayar Programcılığı',meta:'İstanbul Gedik Üniversitesi · 2022–2024'},{deg:'Diller',meta:'Türkçe (ana dil) · İngilizce (B1)'}],
       certHead:'Sertifika', yearHead:'Yıl',
       contactHead:'Bir sonraki ekibimi arıyorum.',
-      contactProse:'Network mühendisliği, sistem yönetimi veya altyapı operasyonları tarafında yeni fırsatlara açığım — İstanbul merkezli, uzaktan/hibrit uyumlu.'
+      contactProse:'IT, sistem ve network desteği, bilgi güvenliği ve kurumsal uygulama operasyonlarında tam zamanlı fırsatları değerlendiriyorum. İstanbul merkezliyim.'
     },
     en: {
-      nav:{about:'About',exp:'Experience',skills:'Skills',projects:'Projects',contact:'Contact'},
+      nav:{about:'About',exp:'Experience',skills:'Skills',certs:'Education & Certifications',projects:'Personal Projects',contact:'Contact'},
       badge:'Open to new opportunities',
-      tagline:'I never lose the signal.',
-      lede:'IT Specialist & Application/Database Support Specialist — Istanbul. At ISOFT I monitor Elasticsearch clusters and high-availability (HA) servers for national broadcast infrastructure, keeping operations running 24/7. I’m looking for a new team where I can grow in system administration and infrastructure operations.',
+      tagline:'IT Specialist · Systems & Software Support · Network & Security',
+      lede:'IT professional with approximately two years of hands-on experience across infrastructure, networking and enterprise software support. Currently delivering L2/L3 support for critical broadcast systems, with prior experience deploying FortiGate firewalls and managing multi-site networks.',
       cta:{email:'Send an email',cv:'Résumé (PDF)'},
       termHint:'try: help · uptime · ping · cv · theme · lang',
-      help:'available commands: help, about, experience, skills, projects, contact, whoami, status, uptime, ping, cv, theme, lang, clear',
+      help:'available commands: help, about, experience, skills, certifications, projects, contact, whoami, status, uptime, ping, cv, theme, lang, clear',
       themeLabel:'Toggle theme', verify:'verify',
       form:{name:'Full name',email:'Email',msg:'Message',send:'Send message',sending:'Sending…',ok:'Thanks, your message arrived.',err:'Could not send. You can reach me by email.',mail:'Your email app opened.'},
       cvOpen:'opening resume.pdf…', upSince:'since 2024-06',
       sudo:'permission denied: no root on this terminal, but you can message me on LinkedIn.',
       redirect:'navigating: ', notFound:' — type "help" to see available commands.',
-      stats:[{n:'24/7',l:'National broadcast infrastructure monitoring'},{n:'25 + 2',l:'Stores and head offices networked'},{n:'~700',l:'Support tickets resolved in a year'},{n:'L2/L3',l:'MAM and broadcast automation support'}],
-      status:{title:'Status',online:'online',state:'Status',loc:'Location',locV:'Çekmeköy, Istanbul · remote/hybrid',time:'Local time',role:'Current role',uptime:'Career uptime',range:'Jun 2024 — today',intern:'Internship',edu:'Education'},
-      sec:{about:'About',exp:'Experience',skills:'Skills',projects:'Projects',refs:'References',edu:'Education & Certifications',contact:'Contact'},
+      stats:[{n:'28',l:'Locations supported',d:'25 stores · 2 headquarters · 1 warehouse'},{n:'FortiGate',l:'Firewall administration',d:'Deployment · Policies · VPN'},{n:'L2/L3',l:'Network infrastructure',d:'Routing · Switching · VLAN'},{n:'Systems',l:'Systems administration',d:'Windows Server · Active Directory · VMware ESXi'}],
+      status:{title:'Status',online:'online',state:'Status',loc:'Location',locV:'Çekmeköy, Istanbul',time:'Local time',role:'Current role',uptime:'Career uptime',range:'Jun 2024 — today',intern:'Internship',edu:'Education'},
+      sec:{about:'About',exp:'Experience',skills:'Skills',certs:'Education & Certifications',projects:'Personal Projects',edu:'Education & Certifications',contact:'Contact'},
       now:'Current',
       about:[
-        'At ISOFT I provide L2/L3 technical support for enterprise Media Asset Management (MAM) and broadcast automation systems. My scope runs from monitoring Elasticsearch clusters and high-availability servers, through log analysis in Kibana and Active Directory/IIS administration, to integration support for broadcast platforms such as SmartPlay, MediaDeck 7000, Provys, VSX and BXF.',
-        'As IT Specialist at Manuka I built the Active Directory domain infrastructure from scratch and managed network and security infrastructure with Fortigate across 25 stores, 1 warehouse and 2 head offices. I also have experience in MSSQL/T-SQL troubleshooting and VMware ESXi virtualization. I am Fortinet NSE1-certified and studied Computer Programming at Istanbul Gedik University.',
-        'My goal is to grow in system administration, networking or infrastructure operations, on a team where reliability comes first.'
+        'I hold an associate degree in Computer Programming from Istanbul Gedik University. I have approximately two years of hands-on professional experience in IT operations, systems, networking, security and enterprise application support.',
+        'At ISOFT, I work as a Systems & Software Support Specialist, providing L2/L3 support for business-critical MAM and broadcast automation platforms. I investigate issues across Windows Server, IIS, SQL Server, Elasticsearch and high-availability infrastructure, using Kibana, Grafana and Jira for monitoring and incident management.',
+        'At Manuka, I supported IT across 25 stores, two headquarters buildings and a warehouse. I deployed Active Directory infrastructure, managed FortiGate firewall policies, Web Filtering and Application Control, and worked with Fortinet L2/L3 switching, Aruba and HP equipment, VPN/VLAN, VMware ESXi and Microsoft 365. I hold Fortinet NSE 1, NSE 2 and NSE 3 credentials.',
+        'My focus is to keep growing in systems, networking and enterprise infrastructure operations, with an emphasis on reliability, security and root-cause analysis.'
       ],
       jobs:[
-        {current:true,date:'January 2026 — Present',role:'Software Support Specialist',org:'ISOFT · Istanbul',bullets:[
-          'Provide L2/L3 technical support for enterprise MAM and broadcast automation systems across production and test environments',
-          'Monitor Elasticsearch clusters and HA server configurations for national broadcast channels, ensuring 24/7 operational continuity',
-          'Resolve application, integration and infrastructure issues through log analysis and root cause investigation; run indexing and performance analysis in Kibana',
-          'Diagnose and optimize Microsoft SQL Server performance, resolving database connectivity issues through SQL optimization and root-cause troubleshooting',
-          'Administer Active Directory, IIS and Windows Server components; manage storage with SystemManager and daily Linux operations via SSH and Bash scripts',
-          'Build and monitor Grafana dashboards; track incoming cases in Jira',
-          'Provide integration support for SmartPlay, MediaDeck 7000, Provys, VSX and BXF broadcast platforms'],
-          tags:['MAM','Elasticsearch','Kibana','Grafana','MSSQL','Jira','IIS','Broadcast Automation']},
+        {current:true,date:'January 2026 — Present',role:'Systems & Software Support Specialist',org:'ISOFT · Istanbul',bullets:[
+          'Deliver L2/L3 support for enterprise MAM and broadcast automation platforms across production and test environments.',
+          'Monitor Elasticsearch clusters, Windows HA infrastructure and system health; use Kibana and Grafana to investigate incidents.',
+          'Troubleshoot Microsoft SQL Server connectivity and performance using T-SQL, log analysis and systematic root-cause investigation.',
+          'Support Windows Server, IIS, Active Directory, Linux and storage operations; investigate Docker/RabbitMQ service connectivity.',
+          'Track incidents in Jira, document findings and work with technical teams to resolve complex operational issues.'
+        ],tags:['L2/L3 Support','Windows Server','SQL Server','Elasticsearch','Kibana','Grafana','Jira','Docker']},
         {current:false,date:'February 2025 — December 2025',role:'IT Specialist',org:'Manuka · Istanbul',bullets:[
-          'Built the Active Directory domain infrastructure from scratch and rolled out centralized authentication',
-          'Streamlined user onboarding by managing user integration across Nebim, Active Directory, Microsoft 365 and Exchange Server',
-          'Managed Fortigate firewalls and network infrastructure across 2 head offices, 1 warehouse and 25 stores; ensured compliance with KVKK and Law No. 5651',
-          'Expanded Wi-Fi coverage on store floors by planning and installing access points',
-          'Resolved roughly 700 support tickets in a year (~58 per month), keeping Windows 10/11 and Microsoft 365 users running',
-          'Ran server installation, monitoring and maintenance on VMware ESXi'],
-          tags:['Active Directory','Fortigate','VMware ESXi','Nebim V3','Microsoft 365']},
+          'Supported infrastructure and end users across 25 retail stores, two headquarters buildings and one warehouse.',
+          'Built Active Directory domain infrastructure; managed Windows Server, Microsoft 365, Exchange Server and Nebim V3 onboarding integrations.',
+          'Deployed and administered FortiGate firewalls end to end, including WAN/LAN, routing, VPN, firewall policies, Web Filtering, Application Control and security profiles.',
+          'Configured Fortinet Layer 2/Layer 3 switches and supported Aruba and HP networking equipment; troubleshot VLAN, TCP/IP, DNS/DHCP and Wi-Fi.',
+          'Supported VMware ESXi, wireless access points and security/logging operations aligned with KVKK and Law No. 5651.',
+          'Resolved approximately 700 support tickets in one year, covering Windows, Microsoft 365, hardware, software, printers and network access.'
+        ],tags:['FortiGate','Firewall Policies','Web Filtering','L2/L3 Switching','Aruba / HP','AD DS','Microsoft 365','VMware ESXi']},
         {current:false,date:'June 2024 — July 2024',role:'IT Support Intern',org:'Istanbul Gedik University',bullets:[
-          'Provided Windows 10 and Microsoft 365 setup and troubleshooting support',
-          'Handled peripheral management with PaperCut, server room and meeting AV support'],tags:[]}
+          'Supported Windows workstations, Microsoft 365, PaperCut, peripherals and assisted with server-room and AV equipment operations.'
+        ],tags:['Windows','Microsoft 365','IT Support']}
       ],
       proj:[
         'A management system that brings accounting, HR and CRM into one panel, with role-based JWT auth, invoicing and stock tracking, multi-currency support and a sales pipeline.',
@@ -142,15 +142,10 @@ window.defineSiteComponent = function (DCLogic, React) {
         'A full-stack fitness and social app with workout and nutrition tracking, barcode scanning, Health Connect integration and a community feed with follows, likes and messaging.'
       ],
       demo:'demo', code:'code', dropImg:'Project image', featured:'Featured project', close:'Close', shotsLink:'screenshots',
-      refs:[
-        {name:'Emin Yılmaz',title:'Software Developer Specialist'},
-        {name:'Hakkı Yunus Özbey',title:'Financial Advisor · Manuka'}
-      ],
-      refNote:'Contact details available on request.',
-      edu:[{deg:'Computer Programming',meta:'Istanbul Gedik University · 2022 – 2024'},{deg:'Electrical-Electronics',meta:'Sabiha Gökçen Vocational and Technical Anatolian High School · 2015 – 2019'},{deg:'English',meta:'B1'}],
+      edu:[{deg:'Associate Degree · Computer Programming',meta:'Istanbul Gedik University · 2022–2024'},{deg:'Languages',meta:'Turkish (native) · English (B1)'}],
       certHead:'Certification', yearHead:'Year',
       contactHead:'Looking for my next team.',
-      contactProse:'Open to new opportunities in network engineering, system administration or infrastructure operations — based in Istanbul, remote/hybrid friendly.'
+      contactProse:'Open to full-time opportunities across IT, systems and network support, security and enterprise application operations. Based in Istanbul.'
     }
   };
   const MONO_DIM = 'var(--color-neutral-500)';
@@ -282,7 +277,7 @@ window.defineSiteComponent = function (DCLogic, React) {
       const t = T[this.state.lang]; const cmd = raw.trim().toLowerCase();
       const add = [{ prompt: '$ ', text: raw, color: 'var(--color-text)' }];
       const say = (text, color) => add.push({ prompt: '', text, color: color || MONO_DIM });
-      const secs = { about: 'about', experience: 'experience', skills: 'skills', projects: 'projects', contact: 'contact' };
+      const secs = { about: 'about', experience: 'experience', skills: 'skills', certifications: 'certifications', certs: 'certifications', projects: 'projects', contact: 'contact' };
       if (cmd === 'clear') { this.setState({ out: [] }); return; }
       if (cmd === 'help') say(t.help);
       else if (cmd === 'whoami') say('enes.odabas');
@@ -324,7 +319,7 @@ window.defineSiteComponent = function (DCLogic, React) {
       }
       const ping = React.createElement('span', { style: { position: 'absolute', inset: -5, borderRadius: '50%', border: '1px solid var(--color-online)', animation: 'eoPing 2.2s ease-out infinite' } });
       return {
-        t, skills: SKILLS, certs: CERTS, bars: months,
+        t, skills: SKILLS[lang].map(([k, v]) => ({ k, v })), certs: CERTS, bars: months,
         navTo: (e) => { const id = (e.currentTarget.getAttribute('href') || '').slice(1); if (id) { e.preventDefault(); this.scrollToSection(id); } },
         isDark: this.state.theme === 'dark', isLight: this.state.theme === 'light',
         toggleTheme: () => this.setTheme(this.state.theme === 'dark' ? 'light' : 'dark'),
@@ -332,7 +327,7 @@ window.defineSiteComponent = function (DCLogic, React) {
         onFName: (e) => this.setState({ fName: e.target.value }), onFMail: (e) => this.setState({ fMail: e.target.value }), onFMsg: (e) => this.setState({ fMsg: e.target.value }),
         onSend: (e) => this.send(e), sending: this.state.sending, formMsg: this.state.formMsg,
         sendLabel: this.state.sending ? t.form.sending : t.form.send,
-        rest: t.projects.map(p => ({ ...p, isScales: p.icon === 'scales', isBag: p.icon === 'bag', isFit: p.icon === 'fit', hasShots: p.icon === 'scales', kind: KIND[lang][p.icon] })),
+        rest: t.projects.map(p => ({ ...p, isScales: p.icon === 'scales', isBag: p.icon === 'bag', isFit: p.icon === 'fit', hasShots: false, kind: KIND[lang][p.icon] })),
         shot: { src: SHOTS[this.state.shot], cap: SHOT_CAP[lang][this.state.shot] },
         shotPos: (this.state.shot + 1) + '/' + SHOTS.length,
         shots: SHOTS.map((src, i) => ({ src, cap: SHOT_CAP[lang][i], pick: () => this.setState({ shot: i }), ring: i === this.state.shot ? '1.5px solid var(--color-accent)' : '1px solid var(--color-neutral-700)', op: i === this.state.shot ? 1 : 0.55 })),
