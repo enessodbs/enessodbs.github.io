@@ -20,9 +20,10 @@ window.defineSiteComponent = function (DCLogic, React) {
     ]
   };
   const CERTS = [
-    {n:'Fortinet NSE 3 Certified in Cybersecurity', y:'2026', href:'https://www.credly.com/badges/fd6d79d6-9c8e-48a6-8712-63bac3d6d66c/linked_in_profile'},
-    {n:'Fortinet NSE 2 Certified in Cybersecurity', y:'2026', href:'https://www.credly.com/badges/ceb12bb0-1431-46c0-9d5b-e60888f691b5/linked_in_profile'},
-    {n:'Fortinet NSE 1 Certified in Cybersecurity', y:'2025', href:'https://www.credly.com/badges/1038c4ca-c369-409a-83c8-d97c6886e190/linked_in_profile'},
+    {n:'Microsoft Applied Skills: Managing Active Directory Domain Services', y:'2026', href:'https://learn.microsoft.com/api/credentials/share/tr-tr/EnesOdaba-8645/2A48EF2E30B07891?sharingId=2BAFC117C979506'},
+    {n:'Fortinet NSE 3 Certified in Cybersecurity', y:'2026', href:'https://www.credly.com/badges/fd6d79d6-9c8e-48a6-8712-63bac3d6d66c/public_url'},
+    {n:'Fortinet NSE 2 Certified in Cybersecurity', y:'2026', href:'https://www.credly.com/badges/e76e60c5-96bc-4bff-a821-d5cfc552aeb1/public_url'},
+    {n:'Fortinet NSE 1 Certified in Cybersecurity', y:'2025', href:'https://www.credly.com/badges/14d6cb6d-aaa5-47f5-ba95-0f9833ee4d57/public_url'},
     {n:'Linux Fundamentals — LearnQuest', y:'2026', href:'https://www.coursera.org/account/accomplishments/verify/KTQRAZNH8LLG'},
     {n:'Cisco Computer Hardware Basics', y:'2025', href:'https://www.credly.com/badges/58101f32-c406-4409-9791-a3e8cdd32b46/public_url'},
     {n:'Practical IT Specialization Training', y:'2025', href:'https://www.udemy.com/certificate/UC-f4855115-abc9-4cb2-aee3-00b84e041e80/'}
@@ -52,7 +53,7 @@ window.defineSiteComponent = function (DCLogic, React) {
       cvOpen:'resume.pdf açılıyor…', upSince:'2024-06 tarihinden beri',
       sudo:'permission denied: bu terminalde root yok, ama LinkedIn üzerinden mesaj atabilirsin.',
       redirect:'yönlendiriliyor: ', notFound:' — "help" yazarak komutları görebilirsin.',
-      stats:[{n:'28',l:'Destek verilen lokasyon',d:'25 mağaza · 2 genel merkez · 1 depo'},{n:'FortiGate',l:'Firewall yönetimi',d:'Sıfırdan kurulum · Politikalar · VPN'},{n:'L2/L3',l:'Ağ altyapısı',d:'Routing · Switching · VLAN'},{n:'Sistem',l:'Sistem ve altyapı yönetimi',d:'Windows Server · Active Directory · VMware ESXi'}],
+      stats:[{n:'Operations',l:'IT operasyonları ve destek',d:'Monitoring · Olay yönetimi · SQL Server · Jira'},{n:'Network',l:'Ağ ve güvenlik yönetimi',d:'Firewall · VPN · SD-WAN · DNS/DHCP · Web Filtering'},{n:'L2/L3',l:'Ağ altyapısı',d:'Routing · Switching · VLAN'},{n:'Sistem',l:'Sistem ve altyapı yönetimi',d:'Windows Server · Active Directory · VMware ESXi · Microsoft 365 · Linux'}],
       status:{title:'Durum',online:'çevrimiçi',state:'Durum',loc:'Konum',locV:'Çekmeköy, İstanbul',time:'Yerel saat',role:'Şu anki rol',uptime:'Kariyer uptime',range:'Haz 2024 — bugün',intern:'Staj',edu:'Eğitim'},
       sec:{about:'Hakkımda',exp:'Deneyim',skills:'Yetkinlikler',certs:'Eğitim ve Sertifikalar',projects:'Kişisel Projeler',edu:'Eğitim & Sertifikalar',contact:'İletişim'},
       now:'Şu an',
@@ -106,7 +107,7 @@ window.defineSiteComponent = function (DCLogic, React) {
       cvOpen:'opening resume.pdf…', upSince:'since 2024-06',
       sudo:'permission denied: no root on this terminal, but you can message me on LinkedIn.',
       redirect:'navigating: ', notFound:' — type "help" to see available commands.',
-      stats:[{n:'28',l:'Locations supported',d:'25 stores · 2 headquarters · 1 warehouse'},{n:'FortiGate',l:'Firewall administration',d:'Deployment · Policies · VPN'},{n:'L2/L3',l:'Network infrastructure',d:'Routing · Switching · VLAN'},{n:'Systems',l:'Systems administration',d:'Windows Server · Active Directory · VMware ESXi'}],
+      stats:[{n:'Operations',l:'IT Operations & Support',d:'Monitoring · Incident Management · SQL Server · Jira'},{n:'Network',l:'Network administration',d:'Firewall · VPN · SD-WAN · DNS/DHCP · Web Filtering'},{n:'L2/L3',l:'Network infrastructure',d:'Routing · Switching · VLAN'},{n:'Systems',l:'Systems administration',d:'Windows Server · Active Directory · VMware ESXi · Microsoft 365 · Linux'}],
       status:{title:'Status',online:'online',state:'Status',loc:'Location',locV:'Çekmeköy, Istanbul',time:'Local time',role:'Current role',uptime:'Career uptime',range:'Jun 2024 — today',intern:'Internship',edu:'Education'},
       sec:{about:'About',exp:'Experience',skills:'Skills',certs:'Education & Certifications',projects:'Personal Projects',edu:'Education & Certifications',contact:'Contact'},
       now:'Current',

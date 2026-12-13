@@ -119,6 +119,12 @@
   <div class="career-highlights-grid">
     <sc-for list="{{ t.stats }}" as="s" hint-placeholder-count="4">
       <div class="career-highlight">
+        <div class="career-highlight-icon" aria-hidden="true">
+          <svg class="career-svg-operations" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+          <svg class="career-svg-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1.2"/><rect x="2" y="17" width="7" height="5" rx="1.2"/><rect x="15" y="17" width="7" height="5" rx="1.2"/><path d="M12 7v5M5.5 17v-5h13v5"/></svg>
+          <svg class="career-svg-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+          <svg class="career-svg-systems" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="8" rx="1.8"/><rect x="3" y="13" width="18" height="8" rx="1.8"/><path d="M7 7h.01M7 17h.01M11 7h7M11 17h7"/></svg>
+        </div>
         <div class="career-highlight-value">{{ s.n }}</div>
         <div class="career-highlight-label">{{ s.l }}</div>
         <div class="career-highlight-detail">{{ s.d }}</div>
